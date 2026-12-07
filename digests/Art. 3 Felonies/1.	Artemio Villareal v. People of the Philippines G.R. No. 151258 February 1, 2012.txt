@@ -1,0 +1,35 @@
+1.	Artemio Villareal v. People of the Philippines G.R. No. 151258 February 1, 2012
+Facts:
+In February 1991, seven freshman law students from the Ateneo de Manila University School of Law, including Leonardo "Lenny" Villa, underwent initiation rites to join the Aquila Legis Juris Fraternity.  
+
+The initiation was held at the Almeda Compound in Caloocan City. Over multiple days, the neophytes were subjected to severe physical hazing, including the "Indian Run," "Bicol Express," and "Rounds" involving paddle strikes, kicks, and fist blows.  
+
+On the second night, after the official rites had ceased, alumni/non-resident fraternity members Fidelito Dizon and Artemio Villareal demanded that the rites be reopened to subject the neophytes to further beatings. Lenny Villa received intense paddle blows and physical trauma. Soon after, Villa exhibited severe shivering, breathing difficulties, and incoherent mumbling. He was rushed to the hospital but was pronounced dead on arrival due to cardiac arrest secondary to multiple blunt trauma (cumulative effect of severe physical injuries).
+
+Procedural History
+•	RTC Caloocan City: Found 26 accused fraternity members guilty beyond reasonable doubt of Homicide under Article 249 of the Revised Penal Code (RPC) based on conspiracy. 
+•	Court of Appeals (CA):
+o	Acquitted 19 accused for lack of proof beyond reasonable doubt of individual participation. 
+o	Found Vincent Tecson, Junel Anthony Ama, Antonio Mariano Almeda, and Renato Bantug, Jr. guilty of Slight Physical Injuries. 
+o	Found Fidelito Dizon and Artemio Villareal guilty of Homicide. 
+o	Dismissed the charges against Manuel Escalona II, Marcus Joel Ramos, Crisanto Saruca, Jr., and Reynaldo Adriano due to violation of their constitutional right to a speedy trial. 
+•	Multiple petitions were filed before the Supreme Court by the accused, the prosecution, and the victim's mother (Bienvenida Villa). During the pendency of the appeal, petitioner Artemio Villareal passed away.
+
+Issue: 
+Did the fraternity members act with intent to kill (animus interficendi / dolo) or with reckless imprudence (culpa) under the RPC (the incident having occurred prior to R.A. No. 8049, the Anti-Hazing Act of 1995)?
+Ruling: 
+
+Absence of Dolo (Intent to Kill); Presence of Culpa (Reckless Imprudence)
+•	Because R.A. No. 8049 (Anti-Hazing Act of 1995) was not yet enacted in 1991, the acts had to be evaluated strictly under the Revised Penal Code. 
+
+•	The Court ruled that the fraternity members lacked malicious intent to kill (animus interficendi) or malicious intent to injure (animus iniuriandi). The objective was initiation into the fraternity, not death. 
+
+•	Under Article 4(1) of the RPC, a person committing a felony (delito) is responsible for all resulting consequences. However, the initial beatings—given the context of traditional initiation prior to special anti-hazing laws—could not be automatically elevated to intentional homicide without proof of intent to kill. 
+
+•	Instead, the collective infliction of excessive physical blows constituted an inexcusable lack of precaution and advertence—Reckless Imprudence Resulting in Homicide under Article 365 of the RPC. 
+
+Ratio Decidendi
+ 
+Question:
+1.	What is the concept of criminal intent / malicious intent as an element of an intentional felony? 
+2.	Why were the accused in this case held liable for Reckless Imprudence resulting in Homicide rather than for Homicide?
