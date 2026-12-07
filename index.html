@@ -119,7 +119,7 @@
       overflow: hidden;
     }
 
-    /* Left & Right Eye-Friendly Light Green Cards (Scaled 1.5x Font) */
+    /* Left & Right Eye-Friendly Light Green Cards */
     .pane-card { 
       flex: 1 1 50%; 
       min-width: 0;
@@ -130,7 +130,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 
       overflow-y: auto; 
       overflow-x: hidden;
-      padding: 32px 36px; 
+      padding: 24px 32px 32px 32px; 
       line-height: 1.75; 
       text-align: justify;
       color: #1d4ed8; 
@@ -140,6 +140,60 @@
       white-space: normal;
       display: flex;
       flex-direction: column;
+      scroll-behavior: smooth;
+    }
+
+    /* In-Pane Action Toolbar (Prev, Next, Bookmark) */
+    .pane-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #c8e6c9;
+    }
+    .pane-toolbar-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .pane-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .pane-btn:hover:not(:disabled) {
+      background: #dbeafe;
+      border-color: #ff5376;
+    }
+    .pane-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .pane-btn.bookmarked {
+      background: #fce7f3;
+      color: #be185d;
+      border-color: #ff5376;
+    }
+    .pane-btn.jump-btn {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #f59e0b;
+    }
+    .pane-btn.jump-btn:hover {
+      background: #fde68a;
     }
 
     /* Left Pane Mode Switcher Bar (Text vs Notes PDF vs Q&A PDF) */
@@ -206,7 +260,7 @@
       text-align: left;
     }
 
-    /* Subtitles and Topic Tags (Scaled 1.5x) */
+    /* Subtitles and Topic Tags */
     .pane-subtitle { 
       color: #2563eb; 
       font-size: 1.42rem;
@@ -304,6 +358,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 14px 18px; 
       background: #ffffff; 
       border: 1px solid #c8e6c9; 
@@ -320,16 +375,27 @@
       background: #f0fdf4;
     }
 
+    /* Bottom Footer Navigation inside Right Pane */
+    .pane-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #c8e6c9;
+    }
+
     .back-overview-btn { 
       display: inline-block; 
-      margin-top: 28px; 
-      padding: 12px 22px; 
+      padding: 10px 18px; 
       background: #1d283a; 
       color: #ff5376; 
       border: 1px solid #3b82f6; 
       border-radius: 8px; 
       cursor: pointer; 
-      font-size: 1.2rem; 
+      font-size: 1.05rem; 
       text-decoration: none; 
       font-weight: 600; 
     }
@@ -423,13 +489,15 @@
     const USER = "PCGNG";
     const REPO = "Criminal-Law-I";
     let topicsData = {};
-    let pdfFilesList = []; // Stores filenames inside root PDFs/ folder
+    let pdfFilesList = [];
     let currentLeftTextHTML = "";
+    let currentLeftMode = "text";
 
     if (window.marked && marked.setOptions) {
       marked.setOptions({ breaks: true, gfm: true });
     }
 
+    /* ================= READ STATUS HELPERS ================= */
     function getReadStorageKey() {
       return `readCases_${USER}_${REPO}`;
     }
@@ -443,8 +511,7 @@
     }
 
     function isCaseRead(pathOrTitle) {
-      const readMap = getReadCases();
-      return !!readMap[pathOrTitle];
+      return !!getReadCases()[pathOrTitle];
     }
 
     function setCaseReadStatus(pathOrTitle, isRead) {
@@ -484,12 +551,222 @@
       setCaseReadStatus(identifier, !currentlyRead);
       updateReadButtonUI(!currentlyRead);
 
-      const opt = caseSelector.options[caseSelector.selectedIndex];
-      if (opt) {
-        opt.textContent = (!currentlyRead ? "✔ " : "") + item.title;
+      refreshCaseDropdownLabels(selectedTopic);
+    }
+
+    /* ================= BOOKMARK HELPERS (LEFT & RIGHT PANES) ================= */
+    function getBookmarkStorageKey(side) {
+      return `bookmarks_${side}_${USER}_${REPO}`;
+    }
+
+    function getBookmarks(side) {
+      try {
+        return JSON.parse(localStorage.getItem(getBookmarkStorageKey(side))) || {};
+      } catch (e) {
+        return {};
       }
     }
 
+    function getBookmark(side, key) {
+      return getBookmarks(side)[key] || null;
+    }
+
+    function toggleLeftBookmark() {
+      const topicName = document.getElementById('topicSelector').value;
+      if (!topicName) return;
+
+      const leftPane = document.getElementById('leftPaneContent');
+      const bookmarks = getBookmarks('left');
+
+      if (bookmarks[topicName]) {
+        delete bookmarks[topicName];
+      } else {
+        bookmarks[topicName] = {
+          scrollTop: leftPane.scrollTop,
+          mode: currentLeftMode,
+          savedAt: new Date().toLocaleDateString()
+        };
+      }
+      localStorage.setItem(getBookmarkStorageKey('left'), JSON.stringify(bookmarks));
+      refreshTopicDropdownLabels();
+      renderLeftToolbarOnly(topicName);
+    }
+
+    function jumpToLeftBookmark() {
+      const topicName = document.getElementById('topicSelector').value;
+      const bm = getBookmark('left', topicName);
+      if (!bm) return;
+
+      if (bm.mode && bm.mode !== currentLeftMode) {
+        switchLeftMode(bm.mode, false);
+      }
+      setTimeout(() => {
+        document.getElementById('leftPaneContent').scrollTo({ top: bm.scrollTop || 0, behavior: 'smooth' });
+      }, 60);
+    }
+
+    function toggleRightBookmark() {
+      const topicName = document.getElementById('topicSelector').value;
+      const caseSelector = document.getElementById('caseSelector');
+      const val = caseSelector.value;
+      if (!topicName) return;
+
+      const rightPane = document.getElementById('rightPaneContent');
+      const bookmarks = getBookmarks('right');
+      const key = val === "overview"
+        ? `overview_${topicName}`
+        : (topicsData[topicName]?.cases[parseInt(val)]?.digestPath || val);
+
+      if (bookmarks[key]) {
+        delete bookmarks[key];
+      } else {
+        bookmarks[key] = {
+          scrollTop: rightPane.scrollTop,
+          savedAt: new Date().toLocaleDateString()
+        };
+      }
+      localStorage.setItem(getBookmarkStorageKey('right'), JSON.stringify(bookmarks));
+      refreshCaseDropdownLabels(topicName);
+      renderRightToolbarOnly();
+    }
+
+    function jumpToRightBookmark() {
+      const topicName = document.getElementById('topicSelector').value;
+      const val = document.getElementById('caseSelector').value;
+      const key = val === "overview"
+        ? `overview_${topicName}`
+        : (topicsData[topicName]?.cases[parseInt(val)]?.digestPath || val);
+
+      const bm = getBookmark('right', key);
+      if (!bm) return;
+
+      document.getElementById('rightPaneContent').scrollTo({ top: bm.scrollTop || 0, behavior: 'smooth' });
+    }
+
+    /* ================= LEFT & RIGHT IN-PANE TOOLBARS ================= */
+    function buildLeftToolbarHTML(topicName) {
+      const topicNames = Object.keys(topicsData);
+      const tIdx = topicNames.indexOf(topicName);
+      const prevDisabled = tIdx <= 0 ? "disabled" : "";
+      const nextDisabled = (tIdx === -1 || tIdx >= topicNames.length - 1) ? "disabled" : "";
+
+      const bm = getBookmark('left', topicName);
+      const bmClass = bm ? "pane-btn bookmarked" : "pane-btn";
+      const bmLabel = bm ? "🔖 Bookmarked" : "🔖 Bookmark";
+      const jumpBtnHTML = bm
+        ? `<button class="pane-btn jump-btn" onclick="jumpToLeftBookmark()" title="Jump to saved reading position">⤵ Jump</button>`
+        : "";
+
+      return `
+        <div class="pane-toolbar" id="leftPaneToolbar">
+          <div class="pane-toolbar-group">
+            <button class="pane-btn" onclick="changeTopic(-1)" ${prevDisabled} title="Previous Topic">◀ Prev Topic</button>
+            <button class="pane-btn" onclick="changeTopic(1)" ${nextDisabled} title="Next Topic">Next Topic ▶</button>
+          </div>
+          <div class="pane-toolbar-group">
+            ${jumpBtnHTML}
+            <button class="${bmClass}" onclick="toggleLeftBookmark()" title="Bookmark this topic & scroll position">${bmLabel}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLeftToolbarOnly(topicName) {
+      const existing = document.getElementById('leftPaneToolbar');
+      if (existing) {
+        existing.outerHTML = buildLeftToolbarHTML(topicName);
+      }
+    }
+
+    function buildRightToolbarHTML(isBottom = false) {
+      const topicName = document.getElementById('topicSelector').value;
+      const caseSelector = document.getElementById('caseSelector');
+      const val = caseSelector.value;
+      const cases = topicsData[topicName]?.cases || [];
+
+      let prevDisabled = "disabled";
+      let nextDisabled = "disabled";
+
+      if (val === "overview") {
+        nextDisabled = cases.length > 0 ? "" : "disabled";
+      } else {
+        const idx = parseInt(val);
+        prevDisabled = idx <= 0 ? "disabled" : "";
+        nextDisabled = idx >= cases.length - 1 ? "disabled" : "";
+      }
+
+      const key = val === "overview"
+        ? `overview_${topicName}`
+        : (cases[parseInt(val)]?.digestPath || val);
+
+      const bm = getBookmark('right', key);
+      const bmClass = bm ? "pane-btn bookmarked" : "pane-btn";
+      const bmLabel = bm ? "🔖 Bookmarked" : "🔖 Bookmark";
+      const jumpBtnHTML = bm
+        ? `<button class="pane-btn jump-btn" onclick="jumpToRightBookmark()" title="Jump to saved reading position">⤵ Jump</button>`
+        : "";
+
+      const toolbarId = isBottom ? 'id="rightPaneBottomToolbar"' : 'id="rightPaneToolbar"';
+      const wrapperClass = isBottom ? 'pane-bottom-nav' : 'pane-toolbar';
+      const backBtn = (isBottom && val !== "overview")
+        ? `<button onclick="goToOverview()" class="back-overview-btn">⬅️ Case List</button>`
+        : "";
+
+      return `
+        <div class="${wrapperClass}" ${toolbarId}>
+          <div class="pane-toolbar-group">
+            ${backBtn}
+            <button class="pane-btn" onclick="stepRightPane(-1)" ${prevDisabled} title="Previous Case">◀ Prev Case</button>
+            <button class="pane-btn" onclick="stepRightPane(1)" ${nextDisabled} title="Next Case">Next Case ▶</button>
+          </div>
+          <div class="pane-toolbar-group">
+            ${jumpBtnHTML}
+            <button class="${bmClass}" onclick="toggleRightBookmark()" title="Bookmark this case & scroll position">${bmLabel}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRightToolbarOnly() {
+      const topBar = document.getElementById('rightPaneToolbar');
+      if (topBar) topBar.outerHTML = buildRightToolbarHTML(false);
+      const botBar = document.getElementById('rightPaneBottomToolbar');
+      if (botBar) botBar.outerHTML = buildRightToolbarHTML(true);
+    }
+
+    function changeTopic(direction) {
+      const topicSelector = document.getElementById('topicSelector');
+      const topicNames = Object.keys(topicsData);
+      const currentIdx = topicNames.indexOf(topicSelector.value);
+      const nextIdx = currentIdx + direction;
+
+      if (nextIdx >= 0 && nextIdx < topicNames.length) {
+        topicSelector.value = topicNames[nextIdx];
+        onTopicChange();
+      }
+    }
+
+    function stepRightPane(direction) {
+      const caseSelector = document.getElementById('caseSelector');
+      const topicSelector = document.getElementById('topicSelector');
+      const cases = topicsData[topicSelector.value]?.cases || [];
+
+      if (caseSelector.value === "overview") {
+        if (direction === 1 && cases.length > 0) {
+          caseSelector.value = 0;
+          displaySelectedCase();
+        }
+        return;
+      }
+
+      const newIdx = parseInt(caseSelector.value) + direction;
+      if (newIdx >= 0 && newIdx < cases.length) {
+        caseSelector.value = newIdx;
+        displaySelectedCase();
+      }
+    }
+
+    /* ================= TEXT & LEGAL SECTION PARSING ================= */
     function formatEnumerations(rawText) {
       if (!rawText) return "";
       
@@ -527,9 +804,7 @@
         .replace(new RegExp(`<p>\\s*(?:💡\\s*)?${prefix}(Ratio(?:\\s+Decidendi)?):?\\s*<\\/p>`, 'gi'), '<div class="badge-ratio">💡 $1</div>');
     }
 
-    // Matches PDFs in PDFs/ named "<Article No> Notes.pdf" or "<Article No> Q&A.pdf"
     function getMatchingPDFsForTopic(topicName) {
-      // Extract prefix like "Art. 11" or "Art. 14" from "Art. 11 Justifying Circumstances"
       const artMatch = topicName.match(/^(Art\.?\s*\d+)/i);
       const artPrefix = artMatch ? artMatch[1].replace(/\s+/g, ' ').toLowerCase() : topicName.toLowerCase();
 
@@ -539,17 +814,50 @@
       });
     }
 
-    function populateTopicDropdown() {
+    /* ================= DROPDOWN & DATA LOADING ================= */
+    function refreshTopicDropdownLabels() {
       const topicSelector = document.getElementById('topicSelector');
+      const currentVal = topicSelector.value;
       const topicNames = Object.keys(topicsData);
       topicSelector.innerHTML = '';
 
       topicNames.forEach(topicName => {
+        const isBm = !!getBookmark('left', topicName);
         const opt = document.createElement('option');
         opt.value = topicName;
-        opt.textContent = topicName;
+        opt.textContent = `${isBm ? '🔖 ' : ''}${topicName}`;
         topicSelector.appendChild(opt);
       });
+
+      if (currentVal && topicsData[currentVal]) {
+        topicSelector.value = currentVal;
+      }
+    }
+
+    function refreshCaseDropdownLabels(topicName) {
+      const caseSelector = document.getElementById('caseSelector');
+      const currentVal = caseSelector.value;
+      const topicInfo = topicsData[topicName];
+      if (!topicInfo) return;
+
+      caseSelector.innerHTML = '<option value="overview">📂 [View Topic Overview / Case List]</option>';
+      topicInfo.cases.forEach((item, index) => {
+        const identifier = item.digestPath || item.title;
+        const readMark = isCaseRead(identifier) ? "✔ " : "";
+        const bmMark = getBookmark('right', identifier) ? "🔖 " : "";
+        const opt = document.createElement('option');
+        opt.value = index;
+        opt.textContent = `${bmMark}${readMark}${item.title}`;
+        caseSelector.appendChild(opt);
+      });
+
+      caseSelector.value = currentVal || "overview";
+    }
+
+    function populateTopicDropdown() {
+      const topicSelector = document.getElementById('topicSelector');
+      const topicNames = Object.keys(topicsData);
+      refreshTopicDropdownLabels();
 
       if (topicNames.length > 0) {
         topicSelector.value = topicNames[0];
@@ -583,7 +891,6 @@
       topicSelector.innerHTML = '<option>Loading topics...</option>';
 
       try {
-        // 1. Fetch digests folders
         const res = await fetch(`https://api.github.com/repos/${USER}/${REPO}/contents/digests`);
         if (res.status === 403) {
           topicSelector.innerHTML = '<option>GitHub API rate limit reached (try later)</option>';
@@ -619,7 +926,6 @@
           }
         }
 
-        // 2. Fetch PDFs folder if it exists
         pdfFilesList = [];
         try {
           const pdfRes = await fetch(`https://api.github.com/repos/${USER}/${REPO}/contents/PDFs`);
@@ -648,23 +954,16 @@
       const caseSelector = document.getElementById('caseSelector');
       const selectedTopic = topicSelector.value;
 
-      caseSelector.innerHTML = '<option value="overview">📂 [View Topic Overview / Case List]</option>';
       if (!selectedTopic || !topicsData[selectedTopic]) return;
 
-      const topicInfo = topicsData[selectedTopic];
-      topicInfo.cases.forEach((item, index) => {
-        const readMark = isCaseRead(item.digestPath || item.title) ? "✔ " : "";
-        const opt = document.createElement('option');
-        opt.value = index;
-        opt.textContent = `${readMark}${item.title}`;
-        caseSelector.appendChild(opt);
-      });
-
+      refreshCaseDropdownLabels(selectedTopic);
       caseSelector.value = "overview";
-      loadTopicNotesIntoLeftPane(selectedTopic);
+
+      await loadTopicNotesIntoLeftPane(selectedTopic);
       displayTopicOverviewRightPane();
     }
 
+    /* ================= LEFT PANE RENDERING ================= */
     function buildLeftModeBar(topicName, activeMode) {
       const matchingPdfs = getMatchingPDFsForTopic(topicName);
       if (matchingPdfs.length === 0) return "";
@@ -681,17 +980,19 @@
       return `<div class="left-mode-bar">${buttonsHTML}</div>`;
     }
 
-    function switchLeftMode(mode) {
+    function switchLeftMode(mode, resetScroll = true) {
+      currentLeftMode = mode;
       const topicName = document.getElementById('topicSelector').value;
       const leftPane = document.getElementById('leftPaneContent');
+      const toolbar = buildLeftToolbarHTML(topicName);
       const modeBar = buildLeftModeBar(topicName, mode);
 
       if (mode === 'text') {
-        leftPane.innerHTML = `<h2>📑 ${topicName}</h2>${modeBar}<hr style="margin:12px 0 20px; border:0; border-top:1px solid #c8e6c9;">` + currentLeftTextHTML;
+        leftPane.innerHTML = `${toolbar}<h2>📑 ${topicName}</h2>${modeBar}<hr style="margin:12px 0 20px; border:0; border-top:1px solid #c8e6c9;">` + currentLeftTextHTML;
       } else {
-        // Encode filename properly so '&' in Q&A.pdf loads cleanly on GitHub Pages
         const pdfUrl = `PDFs/${encodeURIComponent(mode)}#view=FitH`;
         leftPane.innerHTML = `
+          ${toolbar}
           <h2>📑 ${topicName}</h2>
           ${modeBar}
           <div class="pdf-frame-wrapper">
@@ -702,14 +1003,19 @@
           </div>
         `;
       }
+
+      if (resetScroll) {
+        leftPane.scrollTop = 0;
+      }
     }
 
     async function loadTopicNotesIntoLeftPane(topicName) {
       const topicInfo = topicsData[topicName];
       const leftPane = document.getElementById('leftPaneContent');
       const matchingPdfs = getMatchingPDFsForTopic(topicName);
+      const savedBm = getBookmark('left', topicName);
 
-      leftPane.innerHTML = `<h2>📑 ${topicName}</h2><p style="color:#2563eb;">Loading notes...</p>`;
+      leftPane.innerHTML = `${buildLeftToolbarHTML(topicName)}<h2>📑 ${topicName}</h2><p style="color:#2563eb;">Loading notes...</p>`;
 
       try {
         const res = await fetch(topicInfo.topicNotePath);
@@ -718,7 +1024,8 @@
           const preparedText = formatEnumerations(rawText);
           const parsed = marked.parse(preparedText);
           currentLeftTextHTML = stylizeLegalSections(parsed);
-          switchLeftMode('text');
+          const targetMode = (savedBm && savedBm.mode) ? savedBm.mode : 'text';
+          switchLeftMode(targetMode, false);
         } else {
           throw new Error("No custom text notes");
         }
@@ -727,19 +1034,31 @@
           <p class="pane-subtitle">No custom text overview file found for this topic.</p>
           <p style="color:#64748b; font-size:1.1rem; margin-top:10px;">Tip: Upload <b>${topicName}.txt</b> in <b>digests/</b> or upload <b>Art. XX Notes.pdf</b> / <b>Art. XX Q&A.pdf</b> in <b>PDFs/</b>.</p>
         `;
-        // If a PDF exists for this article and there is no .txt overview, open the first PDF automatically
-        if (matchingPdfs.length > 0) {
-          switchLeftMode(matchingPdfs[0]);
+        if (savedBm && savedBm.mode) {
+          switchLeftMode(savedBm.mode, false);
+        } else if (matchingPdfs.length > 0) {
+          switchLeftMode(matchingPdfs[0], false);
         } else {
-          switchLeftMode('text');
+          switchLeftMode('text', false);
         }
+      }
+
+      // Restore bookmarked scroll position automatically if bookmarked
+      if (savedBm && savedBm.scrollTop) {
+        setTimeout(() => {
+          leftPane.scrollTo({ top: savedBm.scrollTop, behavior: 'smooth' });
+        }, 80);
+      } else {
+        leftPane.scrollTop = 0;
       }
     }
 
+    /* ================= RIGHT PANE RENDERING ================= */
     function displayTopicOverviewRightPane() {
       const topicSelector = document.getElementById('topicSelector');
       const selectedTopic = topicSelector.value;
       const topicInfo = topicsData[selectedTopic];
+      const rightPane = document.getElementById('rightPaneContent');
 
       document.getElementById('prevBtn').disabled = true;
       document.getElementById('nextBtn').disabled = true;
@@ -751,11 +1070,16 @@
 
       let caseListHTML = topicInfo.cases.length > 0 
         ? topicInfo.cases.map((c, i) => {
-            const isRead = isCaseRead(c.digestPath || c.title);
+            const identifier = c.digestPath || c.title;
+            const isRead = isCaseRead(identifier);
+            const isBm = !!getBookmark('right', identifier);
             return `<li>
               <a href="#" onclick="selectCaseFromOverview(${i}); return false;" class="${isRead ? 'is-read' : ''}">
-                <span>${isRead ? '✔ ' : ''}${c.title}</span>
-                ${isRead ? '<span style="color:#059669; font-size:1.1rem; font-weight:700;">READ</span>' : ''}
+                <span>${isBm ? '🔖 ' : ''}${isRead ? '✔ ' : ''}${c.title}</span>
+                <span>
+                  ${isBm ? '<span style="color:#be185d; font-size:0.95rem; font-weight:700; margin-right:8px;">BOOKMARKED</span>' : ''}
+                  ${isRead ? '<span style="color:#059669; font-size:1.05rem; font-weight:700;">READ</span>' : ''}
+                </span>
               </a>
             </li>`;
           }).join('')
@@ -763,11 +1087,20 @@
 
       const contentBox = document.getElementById('digestContent');
       contentBox.innerHTML = `
+        ${buildRightToolbarHTML(false)}
         <h2>📋 Case List: ${selectedTopic}</h2>
         <p class="pane-subtitle" style="margin-bottom:16px;">Select any case below to view its full text digest on this screen.</p>
         <hr style="margin:14px 0 20px; border:0; border-top:1px solid #c8e6c9;">
         <ul class="case-link-list">${caseListHTML}</ul>
+        ${buildRightToolbarHTML(true)}
       `;
+
+      const overviewBm = getBookmark('right', `overview_${selectedTopic}`);
+      if (overviewBm && overviewBm.scrollTop) {
+        setTimeout(() => rightPane.scrollTo({ top: overviewBm.scrollTop, behavior: 'smooth' }), 60);
+      } else {
+        rightPane.scrollTop = 0;
+      }
     }
 
     function selectCaseFromOverview(caseIndex) {
@@ -786,20 +1119,27 @@
       const topicSelector = document.getElementById('topicSelector');
       const selectedTopic = topicSelector.value;
       const idx = parseInt(caseSelector.value);
+      const rightPane = document.getElementById('rightPaneContent');
 
       if (!selectedTopic || isNaN(idx) || !topicsData[selectedTopic]) return;
       const cases = topicsData[selectedTopic].cases;
       const item = cases[idx];
+      const identifier = item.digestPath || item.title;
 
       document.getElementById('prevBtn').disabled = (idx === 0);
       document.getElementById('nextBtn').disabled = (idx === cases.length - 1);
 
       const readBtn = document.getElementById('markReadBtn');
       readBtn.disabled = false;
-      updateReadButtonUI(isCaseRead(item.digestPath || item.title));
+      updateReadButtonUI(isCaseRead(identifier));
 
       const contentBox = document.getElementById('digestContent');
-      contentBox.innerHTML = `<h2>${item.title}</h2><div class="topic-tag">Topic: ${item.topic}</div><p style="color:#2563eb;">Loading case digest file...</p>`;
+      contentBox.innerHTML = `
+        ${buildRightToolbarHTML(false)}
+        <h2>${item.title}</h2>
+        <div class="topic-tag">Topic: ${item.topic}</div>
+        <p style="color:#2563eb;">Loading case digest file...</p>
+      `;
 
       try {
         const res = await fetch(item.digestPath);
@@ -809,16 +1149,29 @@
         const parsed = marked.parse(preparedText);
         const styledText = stylizeLegalSections(parsed);
         
-        const backButtonHTML = `<hr style="margin:32px 0 16px 0; border:0; border-top:1px solid #c8e6c9;"><button onclick="goToOverview()" class="back-overview-btn">⬅️ Back to Case List</button>`;
-        
-        contentBox.innerHTML = `<h2>${item.title}</h2><div class="topic-tag">Topic: ${item.topic}</div><hr style="margin:8px 0 20px; border:0; border-top:1px solid #c8e6c9;">` + styledText + backButtonHTML;
+        contentBox.innerHTML = `
+          ${buildRightToolbarHTML(false)}
+          <h2>${item.title}</h2>
+          <div class="topic-tag">Topic: ${item.topic}</div>
+          <hr style="margin:8px 0 20px; border:0; border-top:1px solid #c8e6c9;">
+          ${styledText}
+          ${buildRightToolbarHTML(true)}
+        `;
+
+        const savedBm = getBookmark('right', identifier);
+        if (savedBm && savedBm.scrollTop) {
+          setTimeout(() => rightPane.scrollTo({ top: savedBm.scrollTop, behavior: 'smooth' }), 80);
+        } else {
+          rightPane.scrollTop = 0;
+        }
       } catch (err) {
         contentBox.innerHTML = `
+          ${buildRightToolbarHTML(false)}
           <h2>${item.title}</h2>
           <div class="topic-tag">Topic: ${item.topic}</div>
           <hr style="margin:8px 0 20px; border:0; border-top:1px solid #c8e6c9;">
           <p style="color:#ef4444;">Digest file not found at <code>${item.digestPath}</code></p>
-          <button onclick="goToOverview()" class="back-overview-btn">⬅️ Back to Case List</button>
+          ${buildRightToolbarHTML(true)}
         `;
       }
     }
@@ -830,17 +1183,7 @@
     }
 
     function changeCase(direction) {
-      const caseSelector = document.getElementById('caseSelector');
-      if (caseSelector.value === "overview") return;
-
-      const topicSelector = document.getElementById('topicSelector');
-      const cases = topicsData[topicSelector.value].cases;
-      
-      let newIdx = parseInt(caseSelector.value) + direction;
-      if (cases && newIdx >= 0 && newIdx < cases.length) {
-        caseSelector.value = newIdx;
-        displaySelectedCase();
-      }
+      stepRightPane(direction);
     }
 
     function uploadDigest(event) {
