@@ -1,0 +1,45 @@
+1.	People of the Philippines v. Danilo Feliciano, et al., G.R. No. 196735, May 5, 2014
+Facts:
+On December 8, 1994, around 12:30 to 1:00 p.m., seven members of the Sigma Rho fraternity were eating lunch at the Beach House Canteen near the Main Library of the University of the Philippines, Diliman. They were suddenly ambushed by several men carrying baseball bats and lead pipes, many of whom had improvised cloth or shirt masks. Several Sigma Rho members sustained injuries requiring hospitalization, while Dennis F. Venturina suffered severe traumatic head injuries and died days later.
+
+The City Prosecutor of Quezon City charged twelve members of the rival Scintilla Juris fraternity with murder (for the death of Venturina) and multiple counts of attempted and frustrated murder. The principal Information for murder specifically alleged conspiracy and the aggravating circumstance that the assailants were "wearing masks and/or other forms of disguise."
+
+During the trial, the prosecution presented victims and student bystanders who positively identified several of the accused. They testified that although many attackers were initially masked, some wore no masks at all, while the masks of others slipped or fell off in the midst of the scuffle. In defense, the accused offered alibis and presented bystanders and UP police officers who testified that all attackers were unrecognizable because they wore masks.
+
+RTC Ruling: Convicted Danilo Feliciano, Jr., Julius Victor L. Medalla, Christopher L. Soliva, Warren L. Zingapan, and Robert Michael Beltran Alvir of Murder (sentencing them to reclusion perpetua) and Attempted Murder. Six other co-accused were acquitted for insufficiency of evidence, and one case was archived pending arrest.
+
+CA Ruling: Affirmed the conviction rendered by the trial court.
+Issue: 
+1.	Did the Information violate the accused-appellants' constitutional right to be informed of the nature and cause of the accusation against them by alleging the aggravating circumstance of "wearing masks and/or other forms of disguise," even though the prosecution presented evidence that some masks fell off or were not worn?
+2.	Were the accused-appellants sufficiently identified by the prosecution witnesses beyond reasonable doubt despite the attackers' use of masks?
+3.	Did the qualifying circumstance of treachery attend the commission of the offenses?
+
+Ruling: 
+1. No. The constitutional right to be informed of the nature and cause of the accusation was not violated.
+An information is constitutionally and procedurally sufficient when it states the acts or omissions complained of with enough clarity to enable a person of common understanding to know the offense charged and prepare a defense.
+
+The inclusion of the phrase "wearing masks and/or other forms of disguise" adequately apprised the accused that concealment of identity was used to facilitate the crime. The fact that testimonial evidence showed some masks fell off during the melee does not invalidate the Information or violate due process. The essence of disguise as an aggravating circumstance lies in the attempt or intention to conceal identity to carry out the crime with impunity; disguise is deemed present whether or not the concealment was fully successful throughout the entirety of the attack.
+
+2. Yes. The accused-appellants were sufficiently and positively identified.
+The trial court’s evaluation of witness credibility is entitled to great respect and weight, as it observed the deportment of the witnesses firsthand.
+•	The victims and eyewitnesses were familiar with the accused prior to the incident, being students within the same campus community.
+•	The attack occurred in broad daylight. The witnesses had ample opportunity to observe the physical features, eyes, build, and faces of their assailants as the masks slipped, were dislodged, or were completely absent.
+•	While statements of bystanders immediately after the startling event stating that "the men wore masks" were admissible as part of the res gestae, they carried significantly less probative weight compared to the direct, positive, and detailed identification given by the victims who were in close physical proximity to their assailants.
+•	Well-settled is the rule that positive identification by credible witnesses prevails over bare denials and the inherently weak defense of alibi.
+•	
+3. Yes. Treachery qualified the crime to murder.
+There is treachery (alevosia) when the offender commits any of the crimes against persons employing means, methods, or forms in the execution thereof which tend directly and specially to ensure its execution, without risk to themselves arising from the defense the offended party might make.
+
+The victims were unarmed and peacefully eating lunch in an open school canteen. The sudden, coordinated, and swift onslaught by a large group wielding lethal weapons (lead pipes and baseball bats) gave the unsuspecting victims no opportunity to defend themselves or escape. The suddenness of the assault ensured the execution of the crime without any risk to the assailants.
+Question:
+▪	Why did the Supreme Court reverse the ruling of the Court of Appeals that the accused are liable only for slight physical injuries and not attempted murder as regards the injury inflicted on Lachica, Mangrobang, and Gaston?
+Answer:
+Conspiracy Imputes Common Intent to Kill to All Attackers:
+Both the trial court and the CA established the existence of a conspiracy among the assailants. Under the rule of conspiracy, the act of one is the act of all. The Court underscored that intent to kill was present from the very inception of the assault and was shared equally by all the conspirators. Once conspiracy is proven, liability attaches uniformly, regardless of each participant's individual degree of execution or the varying gravity of injuries suffered by separate victims. 
+
+Illogical to Artificially Fragment the Attackers' Intent:
+The CA had downgraded the charges to slight physical injuries because Lachica and Mangrobang were no longer pursued when they scampered away, and because the wound sustained by Gaston was deemed "too shallow" to manifest an intent to kill.  The Supreme Court rejected this reasoning, ruling that:
+It would be illogical to presume that despite the swiftness and suddenness of the attack, the attackers intended to kill only Venturina, Natalicio, and Fortes, and only intended to injure Lachica, Mangrobang, and Gaston. Since the intent to kill was evident from the moment the accused-appellants took their first swing, all of them were liable for that intent to kill.
+
+Failure to Inflict Fatal Wounds Was Due to Causes Independent of the Will of the Perpetrators:
+The attackers directly commenced the commission of murder through overt acts by swiftly ambushing the victims with lethal weapons (lead pipes, baseball bats, and bladed instruments). That Lachica and Mangrobang survived with minor injuries was due to their ability to parry blows and run for safety, while Gaston managed to escape despite sustaining stab and blunt-force wounds. The crime did not produce a fatal result due to spontaneous evasion and defense by the victims—causes independent of the assailants' will—which defines the attempted stage under Article 6 of the Revised Penal Code. 
