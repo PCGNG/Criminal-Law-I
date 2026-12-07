@@ -497,6 +497,34 @@
       marked.setOptions({ breaks: true, gfm: true });
     }
 
+    /* ================= TOPIC SORTING (ART. 3..20 -> COMPLEX CRIMES -> PENALTIES) ================= */
+    function sortTopicNames(names) {
+      return [...names].sort((a, b) => {
+        const artA = a.match(/^Art\.?\s*(\d+)/i);
+        const artB = b.match(/^Art\.?\s*(\d+)/i);
+
+        // Both are "Art. X" folders -> sort numerically by article number
+        if (artA && artB) {
+          return parseInt(artA[1], 10) - parseInt(artB[1], 10);
+        }
+        // "Art. X" folders always come before non-Article folders
+        if (artA) return -1;
+        if (artB) return 1;
+
+        // Explicit ordering for trailing topics: COMPLEX CRIMES before PENALTIES
+        const tailOrder = ["COMPLEX CRIMES", "PENALTIES"];
+        const idxA = tailOrder.indexOf(a.toUpperCase());
+        const idxB = tailOrder.indexOf(b.toUpperCase());
+
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        if (idxA !== -1) return 1;
+        if (idxB !== -1) return -1;
+
+        // Fallback natural alphabetical sort for any other custom folders
+        return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+      });
+    }
+
     /* ================= READ STATUS HELPERS ================= */
     function getReadStorageKey() {
       return `readCases_${USER}_${REPO}`;
@@ -645,7 +673,7 @@
 
     /* ================= LEFT & RIGHT IN-PANE TOOLBARS ================= */
     function buildLeftToolbarHTML(topicName) {
-      const topicNames = Object.keys(topicsData);
+      const topicNames = sortTopicNames(Object.keys(topicsData));
       const tIdx = topicNames.indexOf(topicName);
       const prevDisabled = tIdx <= 0 ? "disabled" : "";
       const nextDisabled = (tIdx === -1 || tIdx >= topicNames.length - 1) ? "disabled" : "";
@@ -736,7 +764,7 @@
 
     function changeTopic(direction) {
       const topicSelector = document.getElementById('topicSelector');
-      const topicNames = Object.keys(topicsData);
+      const topicNames = sortTopicNames(Object.keys(topicsData));
       const currentIdx = topicNames.indexOf(topicSelector.value);
       const nextIdx = currentIdx + direction;
 
@@ -818,7 +846,7 @@
     function refreshTopicDropdownLabels() {
       const topicSelector = document.getElementById('topicSelector');
       const currentVal = topicSelector.value;
-      const topicNames = Object.keys(topicsData);
+      const topicNames = sortTopicNames(Object.keys(topicsData));
       topicSelector.innerHTML = '';
 
       topicNames.forEach(topicName => {
@@ -856,7 +884,7 @@
 
     function populateTopicDropdown() {
       const topicSelector = document.getElementById('topicSelector');
-      const topicNames = Object.keys(topicsData);
+      const topicNames = sortTopicNames(Object.keys(topicsData));
       refreshTopicDropdownLabels();
 
       if (topicNames.length > 0) {
@@ -1043,7 +1071,6 @@
         }
       }
 
-      // Restore bookmarked scroll position automatically if bookmarked
       if (savedBm && savedBm.scrollTop) {
         setTimeout(() => {
           leftPane.scrollTo({ top: savedBm.scrollTop, behavior: 'smooth' });
