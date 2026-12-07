@@ -130,10 +130,19 @@ NOTE: To summarize:
 3. Habitual Delinquency - extraordinary aggravating circumstance 
 4. Quasi-recidivism - special aggravating circumstance    
 
+### HABITUAL DELINQUENCY
+### Q:
+(a) Who is a habitual delinquent?  A: Habitual Delinquent is one who within a period of 10 years from his last conviction or release shall have been found guilty of any of these crimes such as Serious and Less Serious Physical injuries, Estafa, Robbery Theft and falsification for the third time or oftener.
+### A:
+Habitual Delinquent is one who within a period of 10 years from his last conviction or release shall have been found guilty of any of these crimes such as Serious and Less Serious Physical injuries, Estafa, Robbery Theft and falsification for the third time or oftener.
 
-
-
-
+### Q:
+(b) Distinguish habitual delinquency from recidivism as to the crimes committed, the period of time the crimes are committed, the number of crimes committed and their effects in relation to the penalty to be imposed on a convict. (2012 BAR)
+### A:
+As to crimes committed, in recidivism, the crimes are embraced in the same title of the PC. In HD, the crimes are limited to Serious and Less Serious Physical injuries, Estafa, Robbery Theft and falsification.
+As to period of time, in recidivism, accused was convicted of the 1st crime by final judgment at the time of the trial of the 2nd crime. In HD, accused was convicted within 10 years after conviction or release.
+As to number of crimes committed, in recidivism, there must be at least 2 crimes committed, in HD, at least 3 crimes are committed.
+As to effects in the penalty, recidivism is a generic aggravating circumstance, the penalty applied to the 2nd crime committed will be imposed in the unless offset by mitigating maximum circumstances. HD is a special aggravating circumstance, additional penalty will be imposed, not subject to the offset rule. (Central Bar Q&A by Judge Rowena Alejandria, 2025)
 
 
 
