@@ -1,0 +1,59 @@
+1.	People of the Philippines v. Michael Bokingco, et al., G.R. No. 187536, August 10, 2011
+Facts:
+On February 29, 2000, around 1:00 AM in Angeles City, Dante Vitalicio heard a commotion coming from Apartment No. 3 (occupied by construction workers employed by the victim, Noli Pasion). Upon checking, Vitalicio saw Michael Bokingco repeatedly hitting something on the floor. When Bokingco noticed Vitalicio, he lunged at him with a claw hammer, but Vitalicio managed to push him away and flee. 
+
+Simultaneously, Pasion’s wife, Elsa, went downstairs after hearing the noise, where she encountered Reynante Col. Col blocked her path, sprayed tear gas in her eyes, and demanded the vault combination to the front pawnshop. Elsa soon heard Bokingco call out, "Tara, patay na siya" ("Let's go, he's dead"), prompting both assailants to flee. Pasion was found dead on the kitchen floor with extensive skull fractures caused by hammer blows. 
+An Information for murder was filed against Bokingco and Col, alleging conspiracy and the qualifying/aggravating circumstances of treachery, evident premeditation, abuse of confidence, and nighttime. 
+•	At Arraignment: Bokingco entered an improvident plea of guilty, while Col pleaded not guilty. 
+•	Preliminary Investigation Admission: During the preliminary investigation, Bokingco confessed before the prosecutor's stenographer that he and Col planned to kill Pasion days prior because they were fed up with him. This confession was taken without the presence or assistance of counsel. 
+•	Trial Version: Testifying in court, Bokingco changed his narrative, claiming he acted alone in retaliation after an intoxicated Pasion hit him first during a work-related dispute. Col maintained that he had resigned days earlier and had no agreement with Bokingco to kill Pasion. 
+The Regional Trial Court (RTC) convicted both of murder and imposed the death penalty. The Court of Appeals (CA) affirmed the conviction but reduced the sentence to reclusion perpetua pursuant to Republic Act No. 9346. 
+
+Issue: 
+1.	Whether conspiracy between Bokingco and Col was established beyond reasonable doubt to hold Col liable for the killing. 
+2.	Whether the qualifying circumstances of treachery and evident premeditation were established to sustain Bokingco’s conviction for murder. 
+
+Ruling: 
+1. Absence of Conspiracy; Acquittal of Col
+No conspiracy was established. Conspiracy requires evidence of a common design, unity of purpose, and concerted execution. 
+•	Bokingco killed Pasion out of pent-up anger in the kitchen, whereas Col’s separate actions involved an attempt to breach the pawnshop vault. 
+•	Bokingco had already inflicted the fatal blows on Pasion before calling out to Col. 
+•	Col neither inflicted any injury upon Pasion nor performed any overt act directly assisting or participating in the killing. 
+Because conspiracy cannot be presumed and Bokingco’s inadmissible admission was the sole thread tying Col to the murder plan, Reynante Col was acquitted on reasonable doubt (without prejudice to other appropriate charges for his attempted robbery/assault on Elsa)
+
+
+2. Downgrading of Bokingco’s Conviction from Murder to Homicide
+Neither treachery nor evident premeditation was established:
+•	Treachery (alevosia): There were no eyewitness accounts showing the exact inception of the attack. Treachery cannot be deduced merely from the severity or number of wounds sustained by the victim; it must be proven that the offender consciously and deliberately adopted means to execute the felony without risk to himself arising from any defense the victim might make. 
+•	Evident Premeditation: The requisites—(a) the time the offender determined to commit the crime, (b) an act manifestly indicating that he clung to his determination, and (c) a sufficient lapse of time to allow cool reflection—were not proven by competent evidence once the uncounselled confession was excluded. 
+•	Other Circumstances: Nighttime was not deliberately sought to facilitate the crime, nor was abuse of confidence established merely because of an employer-worker relationship.
+
+Ratio Decidendi:
+
+Dispositive portion:
+Bokingco was therefore convicted of the lesser crime of Homicide under Article 249 of the Revised Penal Code. He was sentenced to an indeterminate penalty of eight (8) years and one (1) day of prisión mayor as minimum to fourteen (14) years, eight (8) months, and one (1) day of reclusion temporal as maximum, with modified civil damages.
+
+Question:
+Why did the Supreme Court acquit the accused Reynante Col while convicting accused Michael Bokingco? Explain the basis of the acquittal.
+Answer:
+The Supreme Court acquitted Reynante Col while convicting Michael Bokingco because the prosecution failed to prove beyond reasonable doubt that a conspiracy existed between the two to kill the victim, Noli Pasion.
+
+1. Inadmissibility of Bokingco’s Uncounselled Confession
+The prosecution’s theory that Bokingco and Col planned the murder days in advance relied entirely on Bokingco’s extrajudicial admission given during the preliminary investigation before a prosecutor's stenographer.
+The Court ruled this admission completely inadmissible:
+•	Violation of Custodial Rights: Under Section 12, Article III of the 1987 Philippine Constitution, any person under interrogation or custodial investigation must be assisted by independent and competent counsel. Bokingco gave his statement without counsel present.
+•	Res Inter Alios Acta Rule: Under Section 30 (now Section 31), Rule 130 of the Rules of Court, the declaration of an accused cannot be used against a co-accused unless a conspiracy is first established by independent evidence. Because the confession was uncounselled, it had no probative value against Bokingco, and could not be used against Col.
+Once this statement was excluded, the record contained zero evidence of prior agreement or planning between the two men.
+2. Lack of Common Design and Concert of Action
+To hold a co-accused liable as a co-conspirator, their actions must show a unity of purpose and concerted execution. The evidence showed that Bokingco and Col acted independently and pursued completely distinct objectives:
+•	Separate Acts and Locations: Bokingco attacked Pasion with a hammer in the kitchen out of personal resentment and pent-up anger. At the exact same time, Col was in another part of the premises confronting Pasion’s wife, Elsa, attempting to extract the combination to the pawnshop vault using tear gas.
+•	No Direct Participation: Col never laid a hand on Pasion, struck a blow, or provided any physical assistance or encouragement during the killing.
+•	Timing of Bokingco’s Call: Bokingco only called out to Col ("Tara, patay na siya" / "Let's go, he's dead") after the fatal blows had already been delivered. The Court noted that this spontaneous statement indicated Col was not even aware that Bokingco was killing Pasion until the act was already accomplished.
+3. Flight Does Not Automatically Equal Conspiracy to Murder
+The prosecution argued that because Col fled the scene together with Bokingco, conspiracy should be inferred.
+The Supreme Court reiterated settled jurisprudence: flight alone is not conclusive proof of conspiracy. While flight may indicate a consciousness of guilt, in Col's case, it was consistent with his separate unlawful attempt to rob the pawnshop and his assault on Elsa, rather than complicity in the murder of Pasion.
+
+Conclusion
+•	Michael Bokingco was convicted because eyewitness Dante Vitalicio saw him striking Pasion with a hammer, and Bokingco directly admitted at trial to inflicting the fatal blows.
+•	Reynante Col was acquitted of the killing because there was no independent proof linking him to Pasion’s death or establishing a prior pact to kill. His acquittal was without prejudice to filing appropriate criminal charges against him for his distinct acts—specifically, the assault on Elsa and the attempted robbery of the vault.
+
