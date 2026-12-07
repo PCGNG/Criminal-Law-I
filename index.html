@@ -134,16 +134,64 @@
       line-height: 1.75; 
       text-align: justify;
       color: #1d4ed8; 
-      font-size: 1.44rem; /* 1.5x of 0.96rem */
+      font-size: 1.44rem;
       word-break: break-word;
       overflow-wrap: break-word;
       white-space: normal;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Left Pane Mode Switcher Bar (Text vs Notes PDF vs Q&A PDF) */
+    .left-mode-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px 0;
+      align-items: center;
+    }
+    .mode-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #93c5fd;
+      background: #ffffff;
+      color: #1d4ed8;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-pill:hover {
+      border-color: #ff5376;
+      background: #fdf2f8;
+    }
+    .mode-pill.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    /* Embedded PDF Viewer inside Left Pane */
+    .pdf-frame-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 520px;
+      width: 100%;
+    }
+    .pdf-viewer-iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 500px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
     }
 
     /* Primary Heading (Scaled 1.5x) */
     .pane-card h1, .pane-card h2 { 
       color: #ff5376 !important; 
-      font-size: 2.32rem; /* 1.5x of 1.55rem */
+      font-size: 2.32rem;
       font-weight: 700; 
       line-height: 1.35;
       margin-bottom: 12px; 
@@ -161,13 +209,13 @@
     /* Subtitles and Topic Tags (Scaled 1.5x) */
     .pane-subtitle { 
       color: #2563eb; 
-      font-size: 1.42rem; /* 1.5x of 0.95rem */
+      font-size: 1.42rem;
       margin-bottom: 8px; 
       text-align: left;
     }
     .topic-tag { 
       color: #0284c7; 
-      font-size: 1.35rem; /* 1.5x of 0.9rem */
+      font-size: 1.35rem;
       font-weight: 700; 
       margin-bottom: 20px; 
       display: inline-block; 
@@ -204,17 +252,17 @@
       font-weight: bold;
     }
 
-    /* Blockquote for Treachery & Special Definitions (Scaled 1.5x) */
+    /* Blockquote for Treachery & Special Definitions */
     .pane-card blockquote {
       margin: 18px 0 20px 18px;
       padding-left: 18px;
       border-left: 4px solid #60a5fa;
       color: #1e3a8a;
       font-style: italic;
-      font-size: 1.4rem; /* 1.5x of 0.93rem */
+      font-size: 1.4rem;
     }
 
-    /* Color-Coded Badges with Symbols for Digest Sections (Scaled 1.5x) */
+    /* Color-Coded Badges with Symbols for Digest Sections */
     .badge-facts, .badge-issue, .badge-held, .badge-ratio {
       display: inline-flex;
       align-items: center;
@@ -222,7 +270,7 @@
       padding: 6px 16px;
       border-radius: 6px;
       font-weight: 800;
-      font-size: 1.42rem; /* 1.5x of 0.95rem */
+      font-size: 1.42rem;
       letter-spacing: 0.05em;
       margin: 26px 0 14px 0;
       text-transform: uppercase;
@@ -327,8 +375,8 @@
         <option value="">Loading topics...</option>
       </select>
 
-      <!-- Sync Button (forces refresh from GitHub when new files are added) -->
-      <button class="nav-btn" onclick="loadTopics(true)" title="Sync new files from GitHub">🔄</button>
+      <!-- Sync Button (forces refresh from GitHub when new files/PDFs are added) -->
+      <button class="nav-btn" onclick="loadTopics(true)" title="Sync new files & PDFs from GitHub">🔄</button>
 
       <!-- Prev / Next Navigation -->
       <button class="nav-btn" id="prevBtn" onclick="changeCase(-1)" title="Previous Case">◀ Prev</button>
@@ -354,10 +402,10 @@
   </header>
 
   <div class="split-container">
-    <!-- Left Pane: Notes / Provisions -->
+    <!-- Left Pane: Notes / Provisions / PDFs -->
     <div class="pane-card" id="leftPaneContent">
       <h2>📑 Topic Overview</h2>
-      <p style="color:#2563eb;">Select a topic above to view provision notes.</p>
+      <p style="color:#2563eb;">Select a topic above to view provision notes or PDFs.</p>
     </div>
 
     <!-- Right Pane: Case Digest -->
@@ -375,13 +423,13 @@
     const USER = "PCGNG";
     const REPO = "Criminal-Law-I";
     let topicsData = {};
+    let pdfFilesList = []; // Stores filenames inside root PDFs/ folder
+    let currentLeftTextHTML = "";
 
-    // Enable automatic line breaks in marked
     if (window.marked && marked.setOptions) {
       marked.setOptions({ breaks: true, gfm: true });
     }
 
-    // Local Storage helpers for tracking read digests
     function getReadStorageKey() {
       return `readCases_${USER}_${REPO}`;
     }
@@ -442,7 +490,6 @@
       }
     }
 
-    // Formats compressed numbers into proper indented markdown lists
     function formatEnumerations(rawText) {
       if (!rawText) return "";
       
@@ -460,28 +507,36 @@
       return processed.join('\n');
     }
 
-    // Formats Roman numerals, numbering, and headings into colored badges with icons
     function stylizeLegalSections(html) {
       const prefix = `(?:(?:[IVXLCDM]+\\.|\\d+\\.|[A-Z]\\.)\\s*)?`;
 
       return html
-        // Markdown Headings (h1 to h4)
         .replace(new RegExp(`<h[1-4][^>]*>\\s*(?:📌\\s*)?${prefix}(Facts?):?\\s*<\\/h[1-4]>`, 'gi'), '<div class="badge-facts">📌 Facts</div>')
         .replace(new RegExp(`<h[1-4][^>]*>\\s*(?:❓\\s*)?${prefix}(Issues?):?\\s*<\\/h[1-4]>`, 'gi'), '<div class="badge-issue">❓ Issue</div>')
         .replace(new RegExp(`<h[1-4][^>]*>\\s*(?:🔨\\s*)?${prefix}(Held|Ruling):?\\s*<\\/h[1-4]>`, 'gi'), '<div class="badge-held">🔨 $1</div>')
         .replace(new RegExp(`<h[1-4][^>]*>\\s*(?:💡\\s*)?${prefix}(Ratio(?:\\s+Decidendi)?):?\\s*<\\/h[1-4]>`, 'gi'), '<div class="badge-ratio">💡 $1</div>')
 
-        // Bold text within paragraphs
         .replace(new RegExp(`(<p>|^)\\s*(?:📌\\s*)?<strong>\\s*${prefix}(Facts?):?\\s*<\\/strong>`, 'gi'), '$1<div class="badge-facts">📌 Facts</div><br>')
         .replace(new RegExp(`(<p>|^)\\s*(?:❓\\s*)?<strong>\\s*${prefix}(Issues?):?\\s*<\\/strong>`, 'gi'), '$1<div class="badge-issue">❓ Issue</div><br>')
         .replace(new RegExp(`(<p>|^)\\s*(?:🔨\\s*)?<strong>\\s*${prefix}(Held|Ruling):?\\s*<\\/strong>`, 'gi'), '$1<div class="badge-held">🔨 $1</div><br>')
         .replace(new RegExp(`(<p>|^)\\s*(?:💡\\s*)?<strong>\\s*${prefix}(Ratio(?:\\s+Decidendi)?):?\\s*<\\/strong>`, 'gi'), '$1<div class="badge-ratio">💡 $1</div><br>')
 
-        // Plain text lines wrapped in paragraphs
         .replace(new RegExp(`<p>\\s*(?:📌\\s*)?${prefix}(Facts?):?\\s*<\\/p>`, 'gi'), '<div class="badge-facts">📌 Facts</div>')
         .replace(new RegExp(`<p>\\s*(?:❓\\s*)?${prefix}(Issues?):?\\s*<\\/p>`, 'gi'), '<div class="badge-issue">❓ Issue</div>')
         .replace(new RegExp(`<p>\\s*(?:🔨\\s*)?${prefix}(Held|Ruling):?\\s*<\\/p>`, 'gi'), '<div class="badge-held">🔨 $1</div>')
         .replace(new RegExp(`<p>\\s*(?:💡\\s*)?${prefix}(Ratio(?:\\s+Decidendi)?):?\\s*<\\/p>`, 'gi'), '<div class="badge-ratio">💡 $1</div>');
+    }
+
+    // Matches PDFs in PDFs/ named "<Article No> Notes.pdf" or "<Article No> Q&A.pdf"
+    function getMatchingPDFsForTopic(topicName) {
+      // Extract prefix like "Art. 11" or "Art. 14" from "Art. 11 Justifying Circumstances"
+      const artMatch = topicName.match(/^(Art\.?\s*\d+)/i);
+      const artPrefix = artMatch ? artMatch[1].replace(/\s+/g, ' ').toLowerCase() : topicName.toLowerCase();
+
+      return pdfFilesList.filter(fileName => {
+        const lower = fileName.toLowerCase();
+        return lower.endsWith('.pdf') && (lower.startsWith(artPrefix) || lower.startsWith(topicName.toLowerCase()));
+      });
     }
 
     function populateTopicDropdown() {
@@ -505,19 +560,22 @@
     async function loadTopics(forceRefresh = false) {
       const topicSelector = document.getElementById('topicSelector');
       const cacheKey = `topicsCache_${USER}_${REPO}`;
+      const pdfCacheKey = `pdfsCache_${USER}_${REPO}`;
 
-      // Load from localStorage cache first to avoid GitHub API 60/hr rate limit
       if (!forceRefresh) {
         const cached = localStorage.getItem(cacheKey);
+        const cachedPdfs = localStorage.getItem(pdfCacheKey);
         if (cached) {
           try {
             topicsData = JSON.parse(cached);
+            pdfFilesList = cachedPdfs ? JSON.parse(cachedPdfs) : [];
             if (Object.keys(topicsData).length > 0) {
               populateTopicDropdown();
               return;
             }
           } catch (e) {
             localStorage.removeItem(cacheKey);
+            localStorage.removeItem(pdfCacheKey);
           }
         }
       }
@@ -525,6 +583,7 @@
       topicSelector.innerHTML = '<option>Loading topics...</option>';
 
       try {
+        // 1. Fetch digests folders
         const res = await fetch(`https://api.github.com/repos/${USER}/${REPO}/contents/digests`);
         if (res.status === 403) {
           topicSelector.innerHTML = '<option>GitHub API rate limit reached (try later)</option>';
@@ -560,7 +619,22 @@
           }
         }
 
+        // 2. Fetch PDFs folder if it exists
+        pdfFilesList = [];
+        try {
+          const pdfRes = await fetch(`https://api.github.com/repos/${USER}/${REPO}/contents/PDFs`);
+          if (pdfRes.ok) {
+            const pdfItems = await pdfRes.json();
+            pdfFilesList = pdfItems
+              .filter(f => f.type === "file" && /\.pdf$/i.test(f.name))
+              .map(f => f.name);
+          }
+        } catch (pdfErr) {
+          console.warn("PDFs folder not found yet or inaccessible:", pdfErr);
+        }
+
         localStorage.setItem(cacheKey, JSON.stringify(topicsData));
+        localStorage.setItem(pdfCacheKey, JSON.stringify(pdfFilesList));
         populateTopicDropdown();
 
       } catch (e) {
@@ -591,9 +665,50 @@
       displayTopicOverviewRightPane();
     }
 
+    function buildLeftModeBar(topicName, activeMode) {
+      const matchingPdfs = getMatchingPDFsForTopic(topicName);
+      if (matchingPdfs.length === 0) return "";
+
+      let buttonsHTML = `<button class="mode-pill ${activeMode === 'text' ? 'active' : ''}" onclick="switchLeftMode('text')">📝 Text Notes</button>`;
+      
+      matchingPdfs.forEach(pdfName => {
+        const cleanLabel = pdfName.replace(/\.pdf$/i, "");
+        const isActive = activeMode === pdfName;
+        const icon = /q\s*&?\s*a/i.test(cleanLabel) ? "❓" : "📕";
+        buttonsHTML += `<button class="mode-pill ${isActive ? 'active' : ''}" onclick="switchLeftMode('${pdfName.replace(/'/g, "\\'")}')">${icon} ${cleanLabel}</button>`;
+      });
+
+      return `<div class="left-mode-bar">${buttonsHTML}</div>`;
+    }
+
+    function switchLeftMode(mode) {
+      const topicName = document.getElementById('topicSelector').value;
+      const leftPane = document.getElementById('leftPaneContent');
+      const modeBar = buildLeftModeBar(topicName, mode);
+
+      if (mode === 'text') {
+        leftPane.innerHTML = `<h2>📑 ${topicName}</h2>${modeBar}<hr style="margin:12px 0 20px; border:0; border-top:1px solid #c8e6c9;">` + currentLeftTextHTML;
+      } else {
+        // Encode filename properly so '&' in Q&A.pdf loads cleanly on GitHub Pages
+        const pdfUrl = `PDFs/${encodeURIComponent(mode)}#view=FitH`;
+        leftPane.innerHTML = `
+          <h2>📑 ${topicName}</h2>
+          ${modeBar}
+          <div class="pdf-frame-wrapper">
+            <iframe class="pdf-viewer-iframe" src="${pdfUrl}" title="${mode}"></iframe>
+            <p style="font-size:0.9rem; margin-top:8px; text-align:right;">
+              <a href="${pdfUrl}" target="_blank" style="color:#0284c7; font-weight:700; text-decoration:none;">↗ Open PDF in New Tab</a>
+            </p>
+          </div>
+        `;
+      }
+    }
+
     async function loadTopicNotesIntoLeftPane(topicName) {
       const topicInfo = topicsData[topicName];
       const leftPane = document.getElementById('leftPaneContent');
+      const matchingPdfs = getMatchingPDFsForTopic(topicName);
+
       leftPane.innerHTML = `<h2>📑 ${topicName}</h2><p style="color:#2563eb;">Loading notes...</p>`;
 
       try {
@@ -602,17 +717,22 @@
           const rawText = await res.text();
           const preparedText = formatEnumerations(rawText);
           const parsed = marked.parse(preparedText);
-          leftPane.innerHTML = `<h2>📑 ${topicName}</h2><hr style="margin:16px 0 20px; border:0; border-top:1px solid #c8e6c9;">` + stylizeLegalSections(parsed);
+          currentLeftTextHTML = stylizeLegalSections(parsed);
+          switchLeftMode('text');
         } else {
-          throw new Error("No custom notes");
+          throw new Error("No custom text notes");
         }
       } catch (err) {
-        leftPane.innerHTML = `
-          <h2>📑 ${topicName}</h2>
-          <hr style="margin:16px 0 20px; border:0; border-top:1px solid #c8e6c9;">
-          <p class="pane-subtitle">No custom overview text file found for this topic yet.</p>
-          <p style="color:#64748b; font-size:1.1rem; margin-top:10px;">Tip: Create a text file named <b>${topicName}.txt</b> inside your root <b>digests/</b> folder on GitHub to display your notes here.</p>
+        currentLeftTextHTML = `
+          <p class="pane-subtitle">No custom text overview file found for this topic.</p>
+          <p style="color:#64748b; font-size:1.1rem; margin-top:10px;">Tip: Upload <b>${topicName}.txt</b> in <b>digests/</b> or upload <b>Art. XX Notes.pdf</b> / <b>Art. XX Q&A.pdf</b> in <b>PDFs/</b>.</p>
         `;
+        // If a PDF exists for this article and there is no .txt overview, open the first PDF automatically
+        if (matchingPdfs.length > 0) {
+          switchLeftMode(matchingPdfs[0]);
+        } else {
+          switchLeftMode('text');
+        }
       }
     }
 
