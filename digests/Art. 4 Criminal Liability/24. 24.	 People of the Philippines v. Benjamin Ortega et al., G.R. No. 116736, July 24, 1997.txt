@@ -1,0 +1,25 @@
+1.	 People of the Philippines v. Benjamin Ortega et al., G.R. No. 116736, July 24, 1997
+Facts:
+On October 15, 1992, Andre Mar Masangkay, Diosdado Quitlong, Ariel Caranto, Romeo Ortega, and Roberto San Andres were having a drinking session near the house of Benjamin Ortega, Sr. in Valenzuela, Metro Manila. Accused Benjamin Ortega, Jr. and Manuel Garcia, who were already intoxicated, arrived and joined them. 
+
+Masangkay stepped away to answer the call of nature behind the house. Ortega, Jr. followed him. Shortly after, the group heard Masangkay cry out, "Don't, help me!" Quitlong and Caranto rushed over and saw Ortega, Jr. on top of Masangkay, who was lying face up in a canal, repeatedly stabbing him with a bladed weapon. 
+Caranto ran to call Ortega, Jr.'s father, while Quitlong sought Romeo Ortega to intervene. Instead of stopping the attack, Romeo Ortega, Benjamin Ortega, Jr., and Manuel Garcia lifted the wounded Masangkay out of the canal, carried him to a nearby deep well filled with water, dropped him inside, and threw heavy stones on top of him. 
+
+The autopsy conducted by the NBI revealed multiple stab wounds on the victim's body. In addition, muddy particles, froth, and water were found in the lungs, air passages, and stomach, along with cadaveric spasms (materials clenched in the hands). The medico-legal officer concluded that Masangkay was still alive when dropped into the well and that the cause of death was multiple stab wounds with asphyxia by submersion (drowning) as a contributory factor. 
+
+The Regional Trial Court convicted both Ortega, Jr. and Garcia of Murder qualified by abuse of superior strength and sentenced them to reclusion perpetua. Both appealed. 
+
+Issue: Is Manuel Garcia criminally liable as a co-conspirator in the killing, or as a principal under Article 4, paragraph 1 of the Revised Penal Code (RPC), or must he be acquitted?
+Ruling: ACQUITTED
+
+Application to Concealment of a Body (The Well Incident):
+When Garcia helped carry Masangkay to the well believing he was already dead, Garcia’s initial intended felony was that of an accessory—concealing the body of the crime to prevent discovery (Article 19, par. 2, RPC). Because Masangkay was in fact still alive and died partly from drowning/asphyxia inside the well, anyone who committed that wrongful act of disposal would ordinarily become liable as a principal for the resulting death pursuant to Article 4(1) of the RPC. 
+
+Why Manuel Garcia Was Acquitted:
+•	Violation of the Right to Be Informed: The Information filed against Garcia charged him solely with stabbing the victim to death in conspiracy with Ortega, Jr. It contained no allegation whatsoever that Garcia caused or contributed to Masangkay’s death by drowning him in a well. Since Garcia did not participate in the stabbing and no prior conspiracy was shown, convicting him of homicide via drowning under Article 4(1) would violate his constitutional right to be informed of the nature and cause of the accusation against him. 
+•	Accessory Liability Precluded: While Garcia’s overt act clearly fit the definition of an accessory under Article 19, paragraph 2 (concealing the body of the crime), he could not be convicted as an accessory under the Information, nor was he proven to have shared a common criminal design in the initial attack. Hence, he was acquitted. 
+•	
+Ratio Decidendi:
+ 
+Question:
+Why did the Supreme Court say that the accused Manuel Garcia, had it not for the error committed by the prosecution in charging the proper offense, should have been held criminally liable for the death of Masangkay even if his participation was only to help Benjamin Ortega conceal the body of the victim?
